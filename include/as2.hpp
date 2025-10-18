@@ -1,9 +1,12 @@
 #pragma once
 
+
 #include <string>
 #include <iostream>
 #include <random>
 #include <memory>
+#include <sstream>   // needed for tests using std::ostringstream
+
 
 namespace homework {
 
@@ -53,6 +56,34 @@ namespace homework {
   // - randomly select one of the two entities as the winner (use the random number generator above)
   // - print to std::cout "<name> wins the duel!\n"
   // - return a std::unique_ptr<Entity> to the winner (use clone() to copy the object)
+
+  struct Knight : public Entity {
+      explicit Knight(const std::string& name);
+      void setWeapon(const std::string& w);
+      void attack() const override;
+      std::unique_ptr<Entity> clone() const override;
+  private:
+      std::string weapon;
+  };
+
+  struct Sorcerer : public Entity {
+      explicit Sorcerer(const std::string& name);
+      void setAbility(const std::string& a);
+      void attack() const override;
+      std::unique_ptr<Entity> clone() const override;
+  private:
+      std::string ability;
+  };
+
+  template <typename T1, typename T2>
+  struct Duel {
+      Duel(T1* e1, T2* e2);
+      std::unique_ptr<Entity> fight();
+  private:
+      T1* entity1;
+      T2* entity2;
+  };
+
 
 } // namespace homework
 
